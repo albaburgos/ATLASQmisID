@@ -1,10 +1,26 @@
 \section{QmisID: Charge Misidentification}
 
-This paper is geared towards the goal of learning particle-level detector response functions that are fully differential. These encompass both continuous functions (i.e. resolution effects) as well as discrete functions. 
-Here we focus on the second task: learning to predict whether a particle produced via pair-production has been misiedentified (e+ detected as e- or vice cerse) during reconstruction. 
+This paper is geared towards the ultimate goal of learning fully differential particle-level 
+detector response functions in high-energy physics. These encompass both continuous 
+functions (i.e. resolution effects) as well as discrete functions. 
+Here we focus on the second task. Can we learn to predict pair-production charged particle misreconstructed?
 
-This is very relevant to the two-lepton same-charge (2LSC) channel of the di-Higgs decay. This is one of the nine sub-channels in the di-Higgs multi-lepton decay, which consists of two light leptons (electrons or muons) of the same charge. QmisID events occur when when a reco label of same-charge (SC) is mistakenly assigned to a two-lepton event which was opposite-charge (OC) in truth. 
-Two physical mechanisms can come into play. First, the curvature of a charged particle's trajectory in a uniform magnetic field asymptotically approaches zero at high transverse momentum. Minor deflection of the track, for instance due to scattering inside the detector, can lead to a charge flip. 
+Many ATLAS analyses stand to benefit from a continuous framework built to handle this task. 
+For instance, the two-lepton same-charge channel of the di-Higgs decay (one of the nine 
+sub-channels in the di-Higgs multi-lepton decay) consists of two light leptons (electrons 
+or muons) of the same charge. This channel has a significnat background of charge-misidentification or 
+QmisID events: cases where when a reco label of same-charge (SC) is mistakenly assigned to a two-lepton 
+event which was opposite-charge (OC) in truth. 
+
+With evidence for di-Higgs production expected within the first half of the Run 3 dataset, 
+there is strong motivation to continue optimising all available detection channels. At the 
+moment, the sensitivity of the low-branching-fraction two-lepton-same-charge channel is limited 
+by QmisID background estimation uncertainties.
+
+Two physical mechanisms come into play. First, the curvature of a charged particle's 
+trajectory in a uniform magnetic field asymptotically approaches zero at high transverse momentum.
+Minor deflection of the track, for instance due to scattering inside the detector, 
+can lead to a charge flip. 
 
 The second mechanism is bremsstrahlung followed by photon conversion:
 an electron interacts with the detector material, radiates a photon,
@@ -20,4 +36,4 @@ energy~\cite{wichmann2008diplomarbeit}. The effect has a strong functional depen
     \eta = -\ln\!\left(\tan\frac{\theta}{2}\right).
 \end{equation}
 
-We would like to learn to predict the probability of charged particle, including electron, misidentification with a method that is fully differential.
+In this paper we introduce a practical, continuous method to learn the probability of charged particle misidentification.
