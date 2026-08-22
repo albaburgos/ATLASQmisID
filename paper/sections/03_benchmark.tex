@@ -17,7 +17,7 @@ A discrete-kernel model (a \texttt{FiniteKernel}) is trained on the truth-matche
 
 The classifier performs well on the synthetic benchmark, learning \(p(\mathrm{SC}\mid x_T)\) and \(p(\mathrm{OC}\mid x_T)\), as shown in the closure test in Figure~\cref{fig:benchmark_closure}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/Figure2.png}
     \caption{Kinematic closure test on the synthetic benchmark dataset, as a function of transverse momentum \(p_T\) (left) and pseudorapidity \(\eta\) (right) for leptons \(\ell_1\) and \(\ell_2\). The SC and OC distributions (black, purple) are compared to estimates from the classifier (red, yellow). Lower panels show the relative difference.}
@@ -28,14 +28,14 @@ The classifier performs well on the synthetic benchmark, learning \(p(\mathrm{SC
 
 As a next step, we test the classifier on ATLAS Open-Data Monte Carlo samples.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/Figure3.png}
     \caption{Single-electron charge-flip rate \(\epsilon\) calculated using Monte Carlo (simulated) data, comparing (a) the neural-network and (b) the likelihood approach evaluated on a \(p_T\)--\(|\eta|\) grid.}
     \label{fig:mc_plots}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/Figure4.png}
     \caption{Kinematic closure test on the Monte Carlo (synthetic) dataset.}
@@ -46,14 +46,14 @@ As a next step, we test the classifier on ATLAS Open-Data Monte Carlo samples.
 
 As a final step, the same classifier, unmodified, is applied to an ATLAS \(Z\rightarrow ee\) ``real'' data sample, shown in \cref{fig:data_plots,fig:data_closure}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/Figure5.png}
     \caption{Single-electron charge-flip rate \(\epsilon\) calculated using ``real'' data, comparing (a) the neural-network and (b) the likelihood approach evaluated on a \(p_T\)--\(|\eta|\) grid.}
     \label{fig:data_plots}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/Figure6.png}
     \caption{Kinematic closure test on the "real" data sample.}
@@ -62,6 +62,6 @@ As a final step, the same classifier, unmodified, is applied to an ATLAS \(Z\rig
 
 \section{Conclusion}
 
-In this paper we present a continuous method for learning charged particle misidentification rates, using a neural-network trained through binary cross-entropy loss. Using \(Z\rightarrow ee\) events from ATLAS Open-Data, we have shown that the method outperforms the likelihood calculation, closing on the synthetic benchmark (\cref{fig:benchmark_closure}) and on Monte Carlo (\cref{fig:mc_plots,fig:mc_closure}), before generalising, unmodified, to ``real'' data (\cref{fig:data_plots,fig:data_closure}), where its performance matches that seen on labelled datasets.
+In this paper we present a continuous method for learning charged particle misidentification rates, using a neural-network trained through binary cross-entropy loss. Using \(Z\rightarrow ee\) events from ATLAS Open-Data, we have shown that the method outperforms the likelihood calculation, closing on the synthetic benchmark and on Monte Carlo, before generalising, unmodified, to ``real'' data, where its performance matches that seen on labelled datasets.
 
 As particle physics moves toward reduced dependence on expensive Monte Carlo simulations, techniques such as the one presented in this paper will become essential for reconstruction and classification tasks across the LHC.
