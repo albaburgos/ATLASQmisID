@@ -42,19 +42,25 @@
 
 \begin{abstract}
 This paper presents a continuous framework for learning charge-misidentification (QmisID)
-probabilities in charged particle pair production. 
-As a proof-of-principle, we study Z to ee samples from ATLAS Open-Data. An algorithm is setup to
+probabilities in charged particle pair production.
+As a proof of principle, we study \(Z\rightarrow ee\) samples from ATLAS Open-Data. An algorithm is set up to
 learn the charge-misidentification rate by comparing the kinematic distributions of same-
-sign and opposite-sign di-electron events near the Z → e+e− peak, where Standard
-Model signatures are dominant. Whereas the state-of-the-art likelihood-based method
-uses a coarse 3 × 4 binning, the continuous method models the charge-misidentification probability as
+sign and opposite-sign di-electron events. Whereas the state-of-the-art likelihood-based method
+uses a coarse \(3\times4\) binning, the continuous method models the charge-misidentification probability as
 a continuous function of charged particle kinematics. This refined granularity provides
-detector-response information that was previously inaccessible and enables a diﬀerential
-description of QmisID eﬀects. 
+detector-response information that was previously inaccessible, enabling a differential
+description of QmisID effects.
+
+We test the method on a synthetic benchmark and on Monte Carlo (simulated) samples, where truth
+information can be used to check closure, before applying it, unmodified, to unlabelled
+``real'' data, on which it performs comparably.
+
 The results showcase how constrained classification, naturally accommodated in machine-
 learning platforms, can be used as an instrument for extracting rich detector-level re-
-sponse functions. It points toward a new paradigm for precision background estimation
-in high-energy physics, with broader implications for current and future LHC analyses.
+sponse functions directly from unlabelled data. This points toward a new paradigm for
+precision background estimation in high-energy physics that reduces reliance on expensive,
+labelled Monte Carlo simulation, with broader implications for current and future LHC analyses.
+
 \end{abstract}
 
 \input{sections/01_introduction}
