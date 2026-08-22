@@ -26,7 +26,7 @@
 \usepackage[capitalise]{cleveref}
 
 % ---------- Title ----------
-\title{Learning ATLAS Charge Misidentification Probabilities in Charged Particle Pair Production}
+\title{Learning ATLAS Charge Misidentification Probabilities in Charged Particle Pair Production\thanks{We acknowledge the work of the ATLAS Collaboration to record or simulate, reconstruct, and distribute the Open Data used in this paper, and to develop and support the software with which it was analysed.}}
 
 \author[1]{Jeremy J. H. Wilkinson}
 \author[1]{Christopher Lester}
@@ -44,8 +44,7 @@
 This paper presents a continuous framework for learning charge-misidentification (QmisID)
 probabilities in charged particle pair production.
 As a proof of principle, we study \(Z\rightarrow ee\) samples from ATLAS Open-Data. An algorithm is set up to
-learn the charge-misidentification rate by comparing the kinematic distributions of same-
-sign and opposite-sign di-electron events. Whereas the state-of-the-art likelihood-based method
+learn the charge-misidentification rate by comparing the kinematic distributions of same-sign and opposite-sign di-electron events. Whereas the state-of-the-art likelihood-based method
 uses a coarse \(3\times4\) binning, the continuous method models the charge-misidentification probability as
 a continuous function of charged particle kinematics. This refined granularity provides
 detector-response information that was previously inaccessible, enabling a differential
@@ -56,10 +55,8 @@ information can be used to check closure, before applying it, unmodified, to unl
 ``real'' data, on which it performs comparably.
 
 The results showcase how constrained classification, naturally accommodated in machine-
-learning platforms, can be used as an instrument for extracting rich detector-level re-
-sponse functions directly from unlabelled data. This points toward a new paradigm for
-precision background estimation in high-energy physics that reduces reliance on expensive,
-labelled Monte Carlo simulation, with broader implications for current and future LHC analyses.
+learning platforms, can be used as an instrument for extracting rich detector-level response functions directly from unlabelled data. This points toward a new paradigm for
+precision background estimation in high-energy physics, with broader implications for current and future LHC analyses.
 
 \end{abstract}
 

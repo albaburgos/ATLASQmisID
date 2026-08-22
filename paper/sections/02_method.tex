@@ -19,9 +19,7 @@ It is often more convenient to work with the logarithm of the likelihood,
 \log p_{\theta}(x_i).
 \end{equation}
 
-Since we can never know the response of the ATLAS detector to infinite precision, the best we can achieve is a distribution \(p\) that closely approximates the data distribution \(q\).
-
-The problem with this MLE technique is that a large amount of data is needed to obtain a reasonable approximation of each competing model’s likelihood function. Effective sampling density falls exponentially as a function of the number of dimensions in the data, complicating high-dimensional analysis. The solution is often to marginalize over some measured dimensions to obtain sufficiently high data density, but doing so risks reducing the sensitivity of the test. It is not always clear which dimensions should be marginalized over, and this ambiguity contributes to the ``look-elsewhere effect'' \cite{wilkinson2024divergences}.
+Since we can never know the response of the ATLAS detector to infinite precision, the best we can achieve is a distribution \(p\) that closely approximates the data distribution \(q\). The problem with this MLE technique is that a large amount of data is needed to obtain a reasonable approximation of each competing model’s likelihood function. Effective sampling density falls exponentially as a function of the number of dimensions in the data, complicating high-dimensional analysis. The solution is often to marginalize over some measured dimensions to obtain sufficiently high data density, but doing so risks reducing the sensitivity of the test. It is not always clear which dimensions should be marginalized over, and this ambiguity contributes to the ``look-elsewhere effect'' \cite{wilkinson2024divergences}.
 
 The trick that motivates this paper is that in the limit of infinite data,
 \(N \to \infty\), Maximum Likelihood Estimation asymptotically selects the set of parameters that minimise the Kullback--Leibler (KL) divergence between a proposed model \(p_{\theta}\) and the true underlying data distribution \(q\). The KL divergence between two probability distributions \(q(x)\) and \(p_{\theta}(x)\) is:
@@ -151,9 +149,7 @@ To formulate the problem in a continuous probabilistic framework, we denote the 
 \end{aligned}
 \end{equation}
 
-The ratio of the expected number of SC and OC events for a given pair of electron kinematics \((x_1,x_2)\) is therefore a simple function of the corresponding charge-flip probabilities \(\epsilon(x_1)\) and \(\epsilon(x_2)\). The common factor \(\lambda^{T}(x_1,x_2)\) cancels, so the ratio \(\dfrac{\lambda_{\mathrm{SC}}^{R}(x_1,x_2)}{\lambda_{\mathrm{OC}}^{R}(x_1,x_2)}\) is independent of the unknown truth-level distribution.
-
-Introducing the rescaled variable \(\kappa(x) = \log\!\left(\epsilon(x)/(1-\epsilon(x))\right)\), the ratio depends on \(x_1\) and \(x_2\) only through their individual rescaled charge-flip variables.
+The ratio of the expected number of SC and OC events for a given pair of electron kinematics \((x_1,x_2)\) is therefore a simple function of the corresponding charge-flip probabilities \(\epsilon(x_1)\) and \(\epsilon(x_2)\). The common factor \(\lambda^{T}(x_1,x_2)\) cancels, so the ratio \(\dfrac{\lambda_{\mathrm{SC}}^{R}(x_1,x_2)}{\lambda_{\mathrm{OC}}^{R}(x_1,x_2)}\) is independent of the unknown truth-level distribution. Introducing the rescaled variable \(\kappa(x) = \log\!\left(\epsilon(x)/(1-\epsilon(x))\right)\), the ratio depends on \(x_1\) and \(x_2\) only through their individual rescaled charge-flip variables.
 
 \begin{equation}
 \label{eq:ratio_kappa}
