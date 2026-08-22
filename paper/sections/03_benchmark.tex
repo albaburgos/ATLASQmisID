@@ -24,9 +24,9 @@ The classifier performs well on the synthetic benchmark, learning \(p(\mathrm{SC
     \label{fig:benchmark_closure}
 \end{figure}
 
-\section{Results: Monte Carlo}
+\section{Results: Monte Carlo and Data}
 
-As a next step, we test the classifier on ATLAS Open-Data Monte Carlo samples.
+We test the classifier on ATLAS Open-Data Monte Carlo samples. As a final step, the same classifier, unmodified, is applied to an ATLAS \(Z\rightarrow ee\) ``real'' data sample, shown in \cref{fig:data_plots,fig:data_closure}.
 
 \begin{figure}[htbp]
     \centering
@@ -42,9 +42,6 @@ As a next step, we test the classifier on ATLAS Open-Data Monte Carlo samples.
     \label{fig:mc_closure}
 \end{figure}
 
-\section{Results: Data}
-
-As a final step, the same classifier, unmodified, is applied to an ATLAS \(Z\rightarrow ee\) ``real'' data sample, shown in \cref{fig:data_plots,fig:data_closure}.
 
 \begin{figure}[htbp]
     \centering
@@ -60,6 +57,7 @@ As a final step, the same classifier, unmodified, is applied to an ATLAS \(Z\rig
     \label{fig:data_closure}
 \end{figure}
 
+\FloatBarrier
 \section{Conclusion}
 
 In this paper we present a continuous method for learning charged particle misidentification rates, using a neural-network trained through binary cross-entropy loss. Using \(Z\rightarrow ee\) events from ATLAS Open-Data, we have shown that the method outperforms the likelihood calculation, closing on the synthetic benchmark and on Monte Carlo, before generalising, unmodified, to ``real'' data, where its performance matches that seen on labelled datasets.
