@@ -1,22 +1,17 @@
-\section{QmisID: Charge Misidentification}
+\section{Introduction}
 
-This paper is geared towards the ultimate goal of learning fully differential particle-level 
-detector response functions in high-energy physics. These encompass both continuous 
-functions (i.e. resolution effects) as well as discrete functions. 
-Here we focus on the second task: can we learn to predict charge misidentification in pair-production of charged particles?
+This paper is geared towards the goal of learning differential particle-level 
+detector response functions in high-energy physics. We focus on a specific task: can we learn charge misidentification probabilities in pair-production of charged particles?
 
-Many ATLAS analyses stand to benefit from a continuous framework built to handle this task. 
-For instance, the two-lepton same-charge channel of the di-Higgs decay (one of the nine 
-sub-channels in the di-Higgs multi-lepton decay) consists of two light leptons (electrons 
-or muons) of the same charge. This channel has a significant background of charge-misidentification, or
-QmisID, events: cases where a reconstructed label of same-charge (SC) is mistakenly assigned to a two-lepton
-event that was opposite-charge (OC) in truth. With evidence for di-Higgs production expected within the first half of the Run 3 dataset, 
-there is strong motivation to continue optimising all available detection channels. At the 
-moment, the sensitivity of the low-branching-fraction two-lepton-same-charge channel is limited 
-by QmisID background estimation uncertainties.
+ATLAS analyses can benefit from a continuous framework built to handle this question.
+For instance, evidence for di-Higgs production is expected within the first half of the Run 3 dataset. 
+One of the the nine sub-channels in the di-Higgs multi-lepton decay (the two-lepton same-charge channel)
+consists of two light leptons (electrons or muons) of the same charge. This channel has a significant background of charge-misidentification events: cases where a reconstructed label of same-charge (SC) is assigned to a two-lepton
+event that was opposite-charge (OC) in truth. Improving background estimation uncertainties in this regime would help the
+sensitivity of the low-branching-fraction two-lepton-same-charge channel.
 
-Two physical mechanisms come into play. First, the curvature of a charged particle's 
-trajectory in a uniform magnetic field asymptotically approaches zero at high transverse momentum.
+Two physical mechanisms are relevant. First, the curvature of a charged particle's 
+trajectory in a uniform magnetic field approaches zero at high transverse momentum.
 Minor deflection of the track, for instance due to scattering inside the detector, 
 can lead to a charge flip. 
 
@@ -25,7 +20,7 @@ an electron interacts with the detector material, radiates a photon,
 and that photon may itself convert into an \(e^{+}e^{-}\) pair.
 Above \(\sim\!10\)~MeV, bremsstrahlung is the dominant energy-loss
 mechanism \cite{wichmann2008diplomarbeit}. Charge misassignment then occurs when one conversion
-electron carries nearly all of the original photon energy and the
+electron carries most of the original photon energy and the
 reconstruction algorithm follows that secondary track instead of the
 original one; the probability of this grows with photon
 energy~\cite{wichmann2008diplomarbeit}. The effect has a strong functional dependence on pseudorapidity \(\eta\), as the amount of material in the inner detector increases with \(|\eta|\) from 0 to 2.5. Pseudorapidity \(\eta\) is a spatial coordinate defined in terms of \(\theta\), the polar angle between the particle's momentum vector and the beam axis.

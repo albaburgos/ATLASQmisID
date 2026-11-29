@@ -1,54 +1,52 @@
-\section{From Binned Likelihood to a Continuous Framework}
+\section{Methods}
+\subsection{From binned likelihood to a continuous framework}
 \label{sec:method}
 
 Maximum Likelihood Estimation (MLE) is a flexible way of estimating the parameters of an assumed probability distribution \(p\) given data drawn from a true distribution \(q\). The point in parameter space \(\theta_{\mathrm{ML}}\) that maximises the likelihood function is the maximum likelihood estimate,
 
 \begin{equation}
 \theta_{\mathrm{ML}}
-:=
+=
 \arg\max_{\theta}
-\prod_{i=1}^{N} p_{\theta}(x_i).
+\prod_{i=1}^{N} p_{\theta}(y_i),
 \end{equation}
+where \(\{y_1, y_2, \dots, y_N\}\) are independent and identically distributed samples drawn from the true distribution \(q(y)\).
 
-It is often more convenient to work with the logarithm of the likelihood,
+It is more convenient to work with the logarithm of the likelihood,
 \begin{equation}
 \theta_{\mathrm{ML}}
 =
 \arg\max_{\theta} \frac{1}{N}
 \sum_{i=1}^{N}
-\log p_{\theta}(x_i).
+\log p_{\theta}(y_i).
 \end{equation}
 
-Since we can never know the response of the ATLAS detector to infinite precision, the best we can achieve is a distribution \(p\) that closely approximates the data distribution \(q\). The problem with this MLE technique is that a large amount of data is needed to obtain a reasonable approximation of each competing model’s likelihood function. Effective sampling density falls exponentially as a function of the number of dimensions in the data, complicating high-dimensional analysis. The solution is often to marginalize over some measured dimensions to obtain sufficiently high data density, but doing so risks reducing the sensitivity of the test. It is not always clear which dimensions should be marginalized over, and this ambiguity contributes to the ``look-elsewhere effect'' \cite{wilkinson2024divergences}.
-
-The trick that motivates this paper is that in the limit of infinite data,
-\(N \to \infty\), Maximum Likelihood Estimation asymptotically selects the set of parameters that minimise the Kullback--Leibler (KL) divergence between a proposed model \(p_{\theta}\) and the true underlying data distribution \(q\). The KL divergence between two probability distributions \(q(x)\) and \(p_{\theta}(x)\) is:
+Since we can never know the response of the ATLAS detector to infinite precision, the best we can achieve is a distribution \(p\) that approximates the data distribution \(q\). The problem with this MLE technique is that a large amount of data is needed to obtain a reasonable approximation of each competing model’s likelihood function. Effective sampling density falls exponentially as a function of the number of dimensions in the data, complicating high-dimensional analysis. The solution is often to marginalize over some measured dimensions to obtain high data density, but doing so risks reducing the sensitivity of the test. It is not always clear which dimensions should be marginalized over, and this ambiguity contributes to the ``look-elsewhere effect'' \cite{wilkinson2024divergences}.
+The KL divergence between two probability distributions \(q(y)\) and \(p_{\theta}(y)\) is:
 
 \begin{equation}
-D_{\mathrm{KL}}(q(x) \parallel p_{\theta}(x))
+D_{\mathrm{KL}}(q(y) \parallel p_{\theta}(y))
 =
-\int dx \,
-q(x)
+\int dy \,
+q(y)
 \log
-\frac{q(x)}{p_{\theta}(x)}
+\frac{q(y)}{p_{\theta}(y)}
 =
-\mathbb{E}_{q}[\log q(x)]
+\mathbb{E}_{q}[\log q(y)]
 -
-\mathbb{E}_{q}[\log p_{\theta}(x)].
+\mathbb{E}_{q}[\log p_{\theta}(y)].
 \end{equation}
 
-Suppose we observe independent and identically distributed samples
-\(\{x_1, x_2, \dots, x_N\}\) drawn from the true distribution \(q(x)\).
-The average log-likelihood for the model \(p_\theta(x)\) is given by \eqref{eq:inf}, which in the limit of infinite data tends to an expectation value over \(q(x)\). We use this to rewrite the maximum-likelihood estimator \(\theta_{\mathrm{ML}}\).
+The average log-likelihood for the model \(p_\theta(y)\) is given by \eqref{eq:inf}, which in the limit of infinite data tends to an expectation value over \(q(y)\). We use this to rewrite the maximum-likelihood estimator \(\theta_{\mathrm{ML}}\).
 
 \begin{equation}
 \frac{1}{N}\log \mathcal{L}(\theta)
 =
 \frac{1}{N}
 \sum_{i=1}^{N}
-\log p_{\theta}(x_i)
-\;\longrightarrow\;
-\mathbb{E}_{q}[\log p_{\theta}(x)] .
+\log p_{\theta}(y_i)
+=
+\mathbb{E}_{q}[\log p_{\theta}(y)] .
 \label{eq:inf}
 \end{equation}
 
@@ -56,11 +54,12 @@ The average log-likelihood for the model \(p_\theta(x)\) is given by \eqref{eq:i
 \theta_{\mathrm{ML}}
 =
 \arg\max_{\theta}
+\frac{1}{N}
 \sum_{i=1}^{N}
-\log p_{\theta}(x_i)
-\;\longrightarrow\;
+\log p_{\theta}(y_i)
+=
 \arg\max_{\theta}
-\mathbb{E}_{q}[\log p_{\theta}(x)] .
+\mathbb{E}_{q}[\log p_{\theta}(y)] .
 \label{eq:inf2}
 \end{equation}
 
@@ -71,26 +70,12 @@ The average log-likelihood for the model \(p_\theta(x)\) is given by \eqref{eq:i
 D_{\mathrm{KL}}(q \parallel p_{\theta}) .
 \end{equation}
 
-In the infinite-data limit, Maximum Likelihood Estimation is equivalent to minimizing the KL divergence. Introducing the cross-entropy \(H(q,p_\theta)\) from information theory, and using its relation to the KL divergence, Eq.~\eqref{eq:inf3}, the estimator can be recast as follows.
-
-\begin{equation}
-D_{\mathrm{KL}}(q \parallel p_\theta)
-=
-H(q,p_\theta) - H(q),
-\label{eq:inf3}
-\end{equation}
-
-\begin{equation}
-\theta_{\mathrm{ML}}
-=
-\arg\min_{\theta}
-H(q,p_\theta).
-\end{equation}
+In the infinite-data limit, Maximum Likelihood Estimation is equivalent to minimizing the KL divergence between a proposed model \(p_{\theta}\) and the true underlying data distribution \(q\).
 
 
-\subsection{Binned Likelihood Approach}
+\subsection{Binned likelihood approach}
 
-The traditional approach to measuring QmisID backgrounds uses a Poisson binned-likelihood technique \cite{huang2025qmisid}. The observed number of SC events in a given bin is denoted \(N_{\mathrm{SC}}\), and the probability of observing \(N_{\mathrm{SC}}\) is modelled as a Poisson distribution with mean \(\mu\), a function of the total number of counts in that bin and the flip rates \(\epsilon\) of electrons 1 and 2. This is a first-order approximation that ignores second-order terms, in which both electron 1 and electron 2 are flipped in reconstruction.
+The traditional approach to measuring charge-misidentification backgrounds uses a Poisson binned-likelihood technique \cite{huang2025qmisid}. The observed number of SC events in a given bin is denoted \(N_{\mathrm{SC}}\), and the probability of observing \(N_{\mathrm{SC}}\) is modelled as a Poisson distribution with mean \(\mu\), a function of the total number of counts in that bin and the flip rates \(\epsilon\) of electrons 1 and 2. This is a first-order approximation that ignores second-order terms, in which both electron 1 and electron 2 are flipped in reconstruction.
 
 \begin{equation}
 P\!\left(
@@ -116,7 +101,7 @@ N^{ij,kl}
 \right)
 \end{equation}
 
-The QmisID rate is estimated by minimising the following likelihood function in terms of \(\eta\) and \(p_T\):
+The charge-misidentification rate is estimated by minimising the following likelihood function in terms of \(\eta\) and \(p_T\):
 \begin{equation}
 -\ln L\!\left(\epsilon\mid N_{\mathrm{SC}},N\right)
 \approx
@@ -130,7 +115,7 @@ N^{ij,kl}\big(\epsilon^{i,k}+\epsilon^{j,l}\big)
 \end{equation}
 
 
-\subsection{A Continuous Framework}
+\subsection{A continuous framework}
 To formulate the problem in a continuous probabilistic framework, we denote the truth-level rate of di-electron events by \(\lambda^{T}(x_1,x_2)\). Each electron undergoes independent charge misidentification with probability \(\epsilon(x)\), giving reconstructed rates \(\lambda^{R}(x_1,x_2)\) of opposite-charge (OC) and same-charge (SC) events.
 
 \begin{equation}
@@ -158,13 +143,13 @@ The ratio of the expected number of SC and OC events for a given pair of electro
 \frac{e^{\kappa(x_1)}+e^{\kappa(x_2)}}{1+e^{\kappa(x_1)+\kappa(x_2)}}.
 \end{equation}
 
-Our goal is to construct a probabilistic model \(p\) that predicts the true conditional probability \(q\) of same-charge assignment given the kinematic properties of two electrons,
+Our higher-level goal is to construct a probabilistic model \(p\) that predicts the true conditional probability \(q\) of same-charge assignment given the kinematic properties of two electrons,
 \(
 p\!\left(\mathrm{SC}\mid x_1,x_2\right)
 =
 q\!\left(\mathrm{SC}\mid x_1,x_2\right).
 \)
-Let \(q_i = \ell_i \in \{0,1\}\) denote the observed label for event \(i\), where \(\ell_i=1\) corresponds to an SC event and \(\ell_i=0\) to an OC event. A model distribution \(p\) most closely matches the data distribution \(q\) when the KL divergence, or equivalently the cross-entropy loss \(H(q,p)\), is minimized. A binary cross-entropy loss can be written as follows.
+Let \(q_i = \ell_i \in \{0,1\}\) denote the observed label for event \(i\), where \(\ell_i=1\) corresponds to an SC event and \(\ell_i=0\) to an OC event. A model distribution \(p\) most closely matches the data distribution \(q\) when the KL divergence, or the cross-entropy loss \(H(q,p)\), is minimized. A binary cross-entropy loss can be written as follows.
 
 \begin{equation}
 \label{eq:loss}
@@ -182,7 +167,7 @@ p(\mathrm{SC} \mid x_1, x_2)
 \end{equation}
 
 
-Alternatively, one can write \(
+One can also write \(
 p(\mathrm{SC} \mid x_1, x_2)
 =
 \sigma\!\big(f(x_1^i,x_2^i)\big),
@@ -199,7 +184,7 @@ p(\mathrm{SC} \mid x_1, x_2)
 A well-trained classifier \(f_{\mathrm{min}}\) converges to the
 solution \(\phi(x) = \kappa(x)\).
 
-Neural networks are universal function approximators and are therefore ideally suited to learning continuous detector calibration functions. In this paper, the model is implemented as a dense neural network (DNN) using the PyTorch machine learning framework. A DNN is a parametrised continuous map from an input space \(\mathbb{R}^m\) to an output space \(\mathbb{R}^n\), constructed as a sequence of affine transformations interleaved with non-linear LeakyReLU activation functions:
+Neural networks are universal function approximators and are therefore suited to learning continuous detector calibration functions. In this paper, the model is implemented as a dense neural network (DNN) using the PyTorch machine learning framework. A DNN is a parametrised continuous map from an input space \(\mathbb{R}^m\) to an output space \(\mathbb{R}^n\), constructed as a sequence of affine transformations interleaved with non-linear LeakyReLU activation functions:
 
 \begin{equation}
 \label{eq:nn}
@@ -228,5 +213,5 @@ For the task at hand, the network learns a continuous mapping
 \(
 \mathbb{R}^2\rightarrow\mathbb{R},
 \)
-using five hidden layers and producing a single scalar output \(\phi(x)\). This output is inverted to recover the corresponding charge-flip probability \(\epsilon(x)\). Despite the simple architecture, the network is sufficiently expressive to model the smooth kinematic dependence of charged particle misidentification rates across detector phase space.
+using five hidden layers and producing a single scalar output \(\phi(x)\). This output is inverted to recover the corresponding charge-flip probability \(\epsilon(x)\). Despite the simple architecture, the network can model the smooth kinematic dependence of charged particle misidentification rates across detector phase space.
 
